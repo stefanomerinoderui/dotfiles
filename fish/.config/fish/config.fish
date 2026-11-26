@@ -39,6 +39,7 @@ set -gx PAGER moor
 
 # 4. PATH Additions
 # fish_add_path automatically prevents duplicates and manages the $PATH list safely
+fish_add_path $HOME/.local/bin
 fish_add_path $HOME/.scripts
 set -gx PNPM_HOME "/home/stefano/.local/share/pnpm"
 fish_add_path $PNPM_HOME/bin
