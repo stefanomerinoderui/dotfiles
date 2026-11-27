@@ -1,0 +1,20 @@
+[Desktop Entry]
+Version=1.0
+Name=Brain.fm Chromium
+Comment=Web App
+Exec=chromium --app="https://my.brain.fm" --class=WebApp-Brainfm4594 --name=WebApp-Brainfm4594 --user-data-dir=/home/stefano/.local/share/ice/profiles/Brainfm4594 --log-level=3 --disable-gpu-vsync --disable-sync --disable-component-update --disable-default-apps --no-pings --disable-background-networking --process-per-site --js-flags="--max-semi-space-size=1 --max-old-space-size=256" --gcm-checkin-url="[http://127.0.0.1](http://127.0.0.1)"  --gcm-mcs-url="[http://127.0.0.1](http://127.0.0.1)"
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=/home/stefano/.local/share/ice/icons/Brainfm.png
+Categories=GTK;AudioVideo;
+MimeType=text/html;text/xml;application/xhtml_xml;
+StartupWMClass=WebApp-Brainfm4594
+StartupNotify=true
+X-WebApp-Browser=Chromium
+X-WebApp-URL=https://my.brain.fm
+X-WebApp-CustomParameters=--log-level=3 --disable-gpu-vsync --disable-sync --disable-component-update --disable-default-apps --no-pings --disable-background-networking --process-per-site --js-flags="--max-semi-space-size=1 --max-old-space-size=256" --gcm-checkin-url="[http://127.0.0.1](http://127.0.0.1)"  --gcm-mcs-url="[http://127.0.0.1](http://127.0.0.1)"
+X-WebApp-Navbar=false
+X-WebApp-PrivateWindow=false
+X-WebApp-Isolated=true
+

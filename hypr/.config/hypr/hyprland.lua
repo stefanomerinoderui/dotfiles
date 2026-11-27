@@ -136,8 +136,14 @@ screenshot = "grim -g \"$(slurp)\" - | swappy -f -"
 poweroff = "hyprshutdown --post-cmd \"systemctl poweroff\""
 reboot = "hyprshutdown --post-cmd \"systemctl reboot\""
 logout = "hyprshutdown"
---$browser= uwsm app -- brave-browser.desktop
-browser = "uwsm app -- brave-origin.desktop"
+--browser= uwsm app -- brave-browser.desktop
+--browser = "uwsm app -- brave-origin.desktop"
+browser = "uwsm app -- flatpak run io.gitlab.librewolf-community"
+--youtube_music_desktop = "WebApp-YoutubeMusicChromium5294.desktop"
+youtube_music_desktop = "WebApp-YoutubeMusicFirefox9829.desktop"
+--whatsapp_desktop = "WebApp-WhatsappWeb1304.desktop"
+whatsapp_desktop = "WebApp-WhatsappWebFirefox7350.desktop"
+
 
 
 function uwsm_execute(command)

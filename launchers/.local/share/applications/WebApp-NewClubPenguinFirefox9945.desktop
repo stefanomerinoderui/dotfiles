@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Name=New Club Penguin Firefox
+Comment=Web App
+Exec=sh -c 'XAPP_FORCE_GTKWINDOW_ICON="/home/stefano/.local/share/ice/icons/NewClubPenguinFirefox.png" /var/lib/flatpak/exports/bin/org.mozilla.firefox --class WebApp-NewClubPenguinFirefox9945 --name WebApp-NewClubPenguinFirefox9945 --profile /home/stefano/.var/app/org.mozilla.firefox/data/ice/firefox/NewClubPenguinFirefox9945 --no-remote "https://newcp.net/play"'
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=/home/stefano/.local/share/ice/icons/NewClubPenguinFirefox.png
+Categories=GTK;Game;
+MimeType=text/html;text/xml;application/xhtml_xml;
+StartupWMClass=WebApp-NewClubPenguinFirefox9945
+StartupNotify=true
+X-WebApp-Browser=Firefox (Flatpak)
+X-WebApp-URL=https://newcp.net/play
+X-WebApp-CustomParameters=
+X-WebApp-Navbar=false
+X-WebApp-PrivateWindow=false
+X-WebApp-Isolated=true
