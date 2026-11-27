@@ -9,7 +9,7 @@ hl.window_rule({
         class = "steam",
     },
     float = true,
-    center = true,
+    --center = true, -- causa que los submenus aparezcan centrados tambien
 })
 
 -- >> STEAM (Ventanas Secundarias/Popups)
@@ -17,7 +17,7 @@ hl.window_rule({
     name = "steam-popups",
     match = {
         class = "steam",
-        title = "^(Sign in to Steam|Friends List|Steam Settings|Create or select.*|Sign in to Steam|Special Offers)$",
+        title = "^(Friends List|Steam Settings|Create or select.*|Sign in to Steam|Special Offers)$",
     },
     float = true,
     center = true,
@@ -54,7 +54,7 @@ hl.window_rule({
         initial_title = "^(notificationtoasts_.*_desktop)$",
     },
     pin = true,
-    opacity = "1 override 1 override",
+    opacity = "1 override 1 override 1 override",
 })
 
 hl.window_rule({
@@ -63,7 +63,7 @@ hl.window_rule({
         class = "steam",
         initial_title = "Launching...",
     },
-    opacity = "1 override 1 override",
+    opacity = "1 override 1 override 1 override",
     workspace = "6 silent",
 })
 
@@ -109,6 +109,7 @@ hl.window_rule({
     },
     workspace = "5 silent",
     float = false,
+    center = true,
 })
 
 hl.window_rule({
