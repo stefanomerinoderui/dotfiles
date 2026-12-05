@@ -17,6 +17,7 @@ ExecStart=/bin/bash -c 'if [ -f %h/.scripts/check_truenas.sh ] && %h/.scripts/ch
   --dir-cache-time 1h \
   --poll-interval 0 \
   --vfs-fast-fingerprint \
+  --ignore-checksum \
   --buffer-size 32M \
   --vfs-read-ahead 128M \
   --contimeout 8s \
