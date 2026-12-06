@@ -1,0 +1,13 @@
+[Unit]
+Description=Discord presence for games without their own Rich Presence
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/discord-presence.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target
