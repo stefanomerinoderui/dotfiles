@@ -47,12 +47,12 @@ hg.preset("waybar_glass", {
 
 hg.preset("rofi_glass", {
     glass_opacity = 1,
-    blur_strength = 0.2,
-    lens_distortion = 30,
+    blur_strength = 0,
+    lens_distortion = 50,
     refraction_strength = 0, -- causa distorsion circular extraña en el centro
     chromatic_aberration = 0,
-    fresnel_strength = 0.1,
-    edge_thickness = 10,
+    fresnel_strength = 0,
+    edge_thickness = 3,
     dark = { brightness = 1, tint_color = "0x00000000" },
     light = { brightness = 1.3, tint_color = "0xed8e000d" },
 })
@@ -64,7 +64,7 @@ hg.preset("swayosd_glass", {
     refraction_strength = 0, -- causa distorsion circular extraña en el centro
     chromatic_aberration = 0,
     fresnel_strength = 0.1,
-    edge_thickness = 1,
+    edge_thickness = 0.1,
     dark = { brightness = 1, tint_color = "0x00000000" },
     light = { brightness = 1.3, tint_color = "0xed8e000d" },
 })
