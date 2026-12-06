@@ -183,6 +183,20 @@ def wine_prefix(pid):
     return None
 
 
+def inherited_prefix(pid, processes, prefix_of):
+    """The Wine prefix of a process or, failing that, of its closest ancestor.
+
+    Anti-cheat protected games do not let us read their environment.
+    """
+    parents = {p.pid: p.parent for p in processes}
+    while pid in parents:
+        prefix = prefix_of(pid)
+        if prefix:
+            return prefix
+        pid = parents[pid]
+    return None
+
+
 def related_pids(game_pids, processes, prefix_of=wine_prefix):
     """The game processes, their descendants and everything sharing their Wine prefix."""
     related = set(game_pids)
@@ -192,7 +206,7 @@ def related_pids(game_pids, processes, prefix_of=wine_prefix):
         children = [p.pid for p in processes if p.parent == parent and p.pid not in related]
         related.update(children)
         pending.extend(children)
-    prefixes = {prefix_of(pid) for pid in game_pids} - {None}
+    prefixes = {inherited_prefix(pid, processes, prefix_of) for pid in game_pids} - {None}
     if prefixes:
         related.update(p.pid for p in processes if prefix_of(p.pid) in prefixes)
     return related

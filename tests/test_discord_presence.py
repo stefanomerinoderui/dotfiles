@@ -73,6 +73,11 @@ class OwnPresenceTest(unittest.TestCase):
         prefixes = {10: "/prefix", 20: "/prefix", 30: "/another"}
         self.assertEqual(presence.related_pids({10}, processes, prefixes.get), {10, 11, 12, 20})
 
+    def test_unreadable_wine_prefix_is_taken_from_an_ancestor(self):
+        processes = [presence.Process(pid, parent, "x") for pid, parent in [(10, 1), (11, 10), (20, 1)]]
+        prefixes = {10: "/prefix", 20: "/prefix"}
+        self.assertEqual(presence.related_pids({11}, processes, prefixes.get), {10, 11, 20})
+
 
 class FakeConnection:
     def __init__(self, app_id):
