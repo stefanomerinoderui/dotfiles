@@ -2,7 +2,7 @@
 Version=1.0
 Name=New Club Penguin Firefox
 Comment=Web App
-Exec=sh -c 'XAPP_FORCE_GTKWINDOW_ICON="/home/stefano/.local/share/ice/icons/NewClubPenguinFirefox.png" /var/lib/flatpak/exports/bin/org.mozilla.firefox --class WebApp-NewClubPenguinFirefox9945 --name WebApp-NewClubPenguinFirefox9945 --profile /home/stefano/.var/app/org.mozilla.firefox/data/ice/firefox/NewClubPenguinFirefox9945 --no-remote "https://newcp.net/play"'
+Exec=XAPP_FORCE_GTKWINDOW_ICON="/home/stefano/.local/share/ice/icons/NewClubPenguinFirefox.png" /var/lib/flatpak/exports/bin/org.mozilla.firefox --class WebApp-NewClubPenguinFirefox9945 --name WebApp-NewClubPenguinFirefox9945 --profile /home/stefano/.var/app/org.mozilla.firefox/data/ice/firefox/NewClubPenguinFirefox9945 --no-remote "https://newcp.net/play"
 Terminal=false
 X-MultipleArgs=false
 Type=Application

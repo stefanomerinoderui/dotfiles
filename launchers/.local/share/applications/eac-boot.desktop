@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Reboot into EAC
+Exec=pkexec eac-setup boot
+#Icon=system-reboot
+Icon=Easy_Anti-Cheat
+Terminal=false
+Categories=System;

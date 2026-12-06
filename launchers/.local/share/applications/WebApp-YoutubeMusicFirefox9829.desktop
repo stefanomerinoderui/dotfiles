@@ -2,7 +2,7 @@
 Version=1.0
 Name=Youtube Music Firefox
 Comment=Web App
-Exec=sh -c 'XAPP_FORCE_GTKWINDOW_ICON="/home/stefano/.local/share/ice/icons/YoutubeMusicFirefox.png" /var/lib/flatpak/exports/bin/org.mozilla.firefox --class WebApp-YoutubeMusicFirefox9829 --name WebApp-YoutubeMusicFirefox9829 --profile /home/stefano/.var/app/org.mozilla.firefox/data/ice/firefox/YoutubeMusicFirefox9829 --no-remote "https://music.youtube.com"'
+Exec=env XAPP_FORCE_GTKWINDOW_ICON="/home/stefano/.local/share/ice/icons/YoutubeMusicFirefox.png" /var/lib/flatpak/exports/bin/org.mozilla.firefox --class WebApp-YoutubeMusicFirefox9829 --name WebApp-YoutubeMusicFirefox9829 --profile /home/stefano/.var/app/org.mozilla.firefox/data/ice/firefox/YoutubeMusicFirefox9829 --no-remote "https://music.youtube.com"
 Terminal=false
 X-MultipleArgs=false
 Type=Application

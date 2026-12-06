@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Rocket League (Epic)
+Comment=Launch Rocket League via Epic Games Launcher
+Exec=xdg-open "com.epicgames.launcher://apps/Sugar?action=launch&silent=true"
+Icon=lutris_rocket-league
+Terminal=false
+Type=Application
+Categories=Game;
