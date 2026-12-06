@@ -4,7 +4,7 @@ application/msixbundle=org.gnome.FileRoller.desktop;wine-Programs-7-Zip-7-Zip Fi
 application/octet-stream=imhex.desktop;
 application/pdf=io.gitlab.librewolf-community.desktop;brave-origin.desktop;brave-origin-beta.desktop;brave-browser.desktop;
 application/vnd.efi.iso=org.kde.ark.desktop;
-application/vnd.openxmlformats-officedocument.presentationml.presentation=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.impress.desktop;org.kde.ark.desktop;org.gnome.FileRoller.desktop;
+application/vnd.openxmlformats-officedocument.presentationml.presentation=org.onlyoffice.desktopeditors.desktop;org.gnome.FileRoller.desktop;org.libreoffice.LibreOffice.impress.desktop;
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=org.onlyoffice.desktopeditors.desktop;org.libreoffice.LibreOffice.writer.desktop;org.kde.ark.desktop;org.gnome.FileRoller.desktop;
 application/x-7z-compressed=org.kde.ark.desktop;org.gnome.FileRoller.desktop;imhex.desktop;
 application/x-kdeuser1=io.mango3d.LycheeSlicer.desktop;
@@ -63,6 +63,7 @@ x-scheme-handler/about=io.gitlab.librewolf-community.desktop;brave-origin.deskto
 x-scheme-handler/adskidmgr=adskidmgr-opener.desktop;
 x-scheme-handler/claude=com.anthropic.Claude.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/com.epicgames.launcher=epic-games-launcher.desktop
 x-scheme-handler/discord=discord.desktop
 x-scheme-handler/discord-1139939140494971051=discord-1139939140494971051.desktop
 x-scheme-handler/discord-1296840202995896363=discord-1296840202995896363.desktop
@@ -78,8 +79,8 @@ x-scheme-handler/postman=Postman.desktop
 x-scheme-handler/pttp=CiscoPacketTracerPtsa-9.0.1.desktop
 x-scheme-handler/sand=grok-bot.desktop
 x-scheme-handler/unknown=io.gitlab.librewolf-community.desktop;brave-origin.desktop
-x-scheme-handler/com.epicgames.launcher=epic-games-launcher.desktop
 
 [Removed Associations]
+application/vnd.openxmlformats-officedocument.presentationml.presentation=org.kde.ark.desktop;
 image/vnd.microsoft.icon=imv-2.desktop;
 text/plain=wine-extension-ini.desktop;wine-extension-txt.desktop;code.desktop;
