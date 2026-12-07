@@ -50,7 +50,20 @@ function fish_prompt
         set_color normal
     end
 
-    # The arrow symbol
+    # Mode indicator, then the arrow
+    switch $fish_bind_mode
+        case default
+            set_color yellow
+            echo -n '[N] '
+        case insert
+            set_color cyan
+            echo -n '[I] '
+        case visual
+            set_color brmagenta
+            echo -n '[V] '
+    end
+    set_color normal
+
     set_color magenta
     echo -n '❯ '
     set_color normal

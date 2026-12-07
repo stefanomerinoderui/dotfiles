@@ -5,6 +5,14 @@ if not status is-interactive
     exit
 end
 
+# Vi mode
+fish_vi_key_bindings
+set -g fish_cursor_default block
+set -g fish_cursor_insert line
+bind -M insert ctrl-f forward-char
+function fish_mode_prompt
+end
+
 # 1. Terminal-specific history for Zed
 # Fish handles history via session names, saving to ~/.local/share/fish/zed_history
 if test "$TERM_PROGRAM" = "zed"
