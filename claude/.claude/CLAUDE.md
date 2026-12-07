@@ -44,6 +44,7 @@ This file defines how I should work across all Claude Code sessions, regardless 
 - A failed script still returns `"success": true`; the real error is in `logs` as `[ERROR] Code execution failed: ...`. Always check `logs` before trusting the result.
 - Error line numbers are offset by +4 because of the wrapper.
 - Wrap each tool call in try/catch when batching several calls, so one failure doesn't hide the others.
+
 # graphify
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
