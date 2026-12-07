@@ -3,7 +3,11 @@
 local mainMod = "SUPER"
 
 -- TODO: Hacer que cambie la distribucion de teclado, que de una notificacion de a que distro cambio
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_raw("hyprctl switchxkblayout all next"));
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd([[
+    hyprctl switchxkblayout all next &&
+    layout=$(hyprctl devices -j | jq -r '.keyboards[] | select(.main) | .active_keymap') &&
+    hyprctl notify 1 3000 0 "Teclado: $layout"
+]]))
 
 -------------------------------------------------------------------------------------------
 
