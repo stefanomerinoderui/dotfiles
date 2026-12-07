@@ -111,6 +111,12 @@ esac
 
 export PATH="/home/stefano/.local/share/gem/ruby/3.4.0/bin:$PATH"
 
+# Home Manager: variables de sesion y hook de direnv (bash no lo gestiona HM)
+_hm_vars="$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+[[ -r "$_hm_vars" ]] && . "$_hm_vars"
+unset _hm_vars
+command -v direnv >/dev/null && eval "$(direnv hook bash)"
+
 explorer() {
     local fm="${FILEMANAGER:-xdg-open}"
     local path="${1:-.}"
@@ -135,3 +141,6 @@ for _conda_dir in /opt/miniconda3/condabin /opt/miniconda3/bin; do
 done
 unset _conda_dir
 
+
+# uv
+export PATH="/home/stefano/.local/share/../bin:$PATH"
