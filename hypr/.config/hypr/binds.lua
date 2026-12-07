@@ -35,17 +35,35 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("uwsm app -- loginctl lock-se
 
 -------------------------------------------------------------------------------------------
 
+-- envía una señal al proceso de la ventana enfocada y notifica el PID
+local function signalWindow(signal, message, icon)
+    return function()
+        local w = hl.get_active_window()
+        if w == nil then
+            return -- no hay ventana enfocada
+        end
+
+        local pid, class = w.pid, w.class
+
+        hl.dispatch(hl.dsp.window.signal({ signal = signal, window = w }))
+
+        hl.notification.create({
+            text = message .. ": " .. class .. " (PID " .. pid .. ")",
+            timeout = 4000,
+            icon = icon,
+        })
+    end
+end
+
 -- cerrar ventana
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
--- forzar cierre de proceso de ventana: sigterm 9
-hl.bind(mainMod .. " + CONTROL + T", function()
-    --TODO: agregar que notifique el PID que se forzo el cierre
-    hl.dsp.window.signal({ signal = 9 })
-end)
--- reanudar proceso de ventana: sigcont 18
-hl.bind(mainMod .. " + CONTROL + C", hl.dsp.window.signal({ signal = 18 }))
--- pausar proceso de ventana: sigstop 19
-hl.bind(mainMod .. " + CONTROL + S", hl.dsp.window.signal({ signal = 19 }))
+
+-- forzar cierre del proceso de ventana: SIGKILL (9)
+hl.bind(mainMod .. " + CONTROL + T", signalWindow(9, "Cierre forzado", "warning"))
+-- reanudar proceso de ventana: SIGCONT (18)
+hl.bind(mainMod .. " + CONTROL + C", signalWindow(18, "Proceso reanudado", "ok"))
+-- pausar proceso de ventana: SIGSTOP (19)
+hl.bind(mainMod .. " + CONTROL + S", signalWindow(19, "Proceso pausado", "info"))
 
 -------------------------------------------------------------------------------------------
 
