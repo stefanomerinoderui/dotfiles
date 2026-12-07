@@ -59,15 +59,23 @@ hl.device({
     enabled = false,
 })
 
--- Dualshock 4 USB (Cualquier nombre)
+-- Dualshock 4 USB
 hl.device({
-    name = "sony-computer-entertainment-*-touchpad",
+    name = "sony-computer-entertainment-wireless-controller-touchpad",
     enabled = false,
 })
 
--- Dualsense USB (Cualquier nombre)
+-- Dualshock 4 USB ds4-translator
 hl.device({
-    name = "*-touchpad",
+    --name = "sony-computer-entertainment-*-touchpad",
+    name = "sony-computer-entertainment-emuladods4-touchpad",
+    enabled = false,
+})
+
+-- Dualsense USB ds4-translator
+hl.device({
+    --name = "*-touchpad",
+    name = "sony-interactive-entertainment-emuladodualsense-touchpad",
     enabled = false,
 })
 
