@@ -32,7 +32,7 @@ hl.workspace_rule({
 
 hl.on("workspace.created", function(w)
     if w.name == "special:ytmusic" then
-        hl.exec_cmd("uwsm app -- WebApp-YoutubeMusicChromium5294.desktop")
+        hl.exec_cmd("uwsm app -- " .. youtube_music_desktop)
     end
 end)
 
@@ -44,7 +44,7 @@ hl.workspace_rule({
 
 hl.on("workspace.created", function(w)
     if w.name == "special:whatsapp" then
-        hl.exec_cmd("uwsm app -- WebApp-WhatsappWeb1304.desktop")
+        hl.exec_cmd("uwsm app -- " .. whatsapp_desktop)
     end
 end)
 
