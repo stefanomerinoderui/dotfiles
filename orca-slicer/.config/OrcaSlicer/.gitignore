@@ -2,3 +2,7 @@
 system/*
 printers/*
 /user_backup-v*/
+
+# plugins
+python/
+**/pycache
