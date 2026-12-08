@@ -7,6 +7,8 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=simple
+# A socket left by a crashed rclone blocks the next start.
+ExecStartPre=-/usr/bin/rm -f %t/rclone-truenas-share.sock
 ExecStart=/bin/bash -c 'if [ -f %h/.scripts/check_truenas.sh ] && %h/.scripts/check_truenas.sh; then \
     REMOTE="truenas_local_sftp"; \
     else REMOTE="truenas_tailscale_sftp"; fi; \
@@ -23,6 +25,9 @@ ExecStart=/bin/bash -c 'if [ -f %h/.scripts/check_truenas.sh ] && %h/.scripts/ch
   --contimeout 8s \
   --timeout 15s \
   --low-level-retries 3 \
+  --rc \
+  --rc-addr unix://%t/rclone-truenas-share.sock \
+  --rc-no-auth \
   --dir-perms 0700 \
   --file-perms 0600'
 
