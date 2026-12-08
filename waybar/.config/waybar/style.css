@@ -148,9 +148,10 @@ tooltip {
     -gtk-icon-effect: dim;
 }
 
-#tray > .needs-attention { /*TODO: es cuadrado, tendria que ser redondeado*/
+#tray > .needs-attention {
     -gtk-icon-effect: highlight;
     background-color: @red;
+    border-radius: 8px; /* mismo radio que los demás elementos */
 }
 
 /* --- Hardware & Net --- */
