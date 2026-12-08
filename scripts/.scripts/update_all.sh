@@ -228,7 +228,10 @@ if [ -t 0 ]; then
 
     # '-a' restringe la operación al AUR: los repos oficiales ya los actualizó
     # pacman en el paso [2/4]. Interactivo para revisar diffs y aceptar uno a uno.
-    paru -Sua
+    # Las compilaciones van a 'background.slice' (menor peso de CPU que las apps y
+    # la sesión) y con 'nice' alto, para que el escritorio no se trabe. Sin esto
+    # heredan la prioridad elevada que ananicy-cpp le da a la terminal.
+    systemd-run --user --scope --quiet --slice=background.slice -- nice -n 19 paru -Sua
 else
     # Consola no interactiva: evitar actualizaciones del AUR por completo
     echo -e "${YELLOW}⚠️ Consola no interactiva detectada. Omitiendo actualizaciones del AUR.${RESET}"
