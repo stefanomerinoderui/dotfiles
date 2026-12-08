@@ -7,6 +7,12 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "diff_view_style": "unified",
+  "terminal": {
+    "shell": {
+      "program": "fish"
+    }
+  },
   "context_servers": {
     "Openclaw": {
       "enabled": false,
@@ -47,6 +53,13 @@
   "proxy": "",
   "format_on_save": "on",
   "agent_servers": {
+    "antigravity-acp": {
+      "default_config_options": {
+        "mode": "yolo",
+        "model": "gemini-4-carbon"
+      },
+      "type": "registry"
+    },
     "OpenClaw": {
       "type": "custom",
       "command": "/home/stefano/.local/share/pnpm/bin/openclaw",
@@ -59,10 +72,18 @@
       ]
     },
     "claude-acp": {
+      "favorite_config_option_values": {
+        "model": [
+          "sonnet",
+          "opus",
+          "claude-opus-4-6",
+          "haiku"
+        ]
+      },
       "default_config_options": {
         "effort": "medium",
         "model": "sonnet",
-        "mode": "auto",
+        "mode": "plan",
       },
       "type": "registry",
     },
@@ -136,6 +157,9 @@
     },
   },
   "agent": {
+    "cancel_generation_on_terminal_stop": false,
+    "thinking_display": "preview",
+    "play_sound_when_agent_done": "when_hidden",
     "sandbox_permissions": {
       "allow_unsandboxed": true
     },
