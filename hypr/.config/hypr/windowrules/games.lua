@@ -22,6 +22,35 @@ hl.window_rule({
     float = false,
 })
 
+hl.window_rule({
+    name = "Epic-Games-Launcher",
+    match = {
+        class = "EpicGamesLauncher",
+    },
+    tag = "+game_laucher",
+    float = false,
+})
+
+hl.window_rule({
+    name = "Beyond-All-Reason",
+    match = {
+        class = "Beyond-All-Reason",
+    },
+    tag = "+game_laucher",
+    float = false,
+})
+
+hl.window_rule({
+    name = "Curse-Forge",
+    match = {
+        class = "curseforge",
+    },
+    tag = "+game_laucher",
+    float = false,
+})
+
+
+
 -- Proton Experimental
 hl.window_rule({
     -- es el explorador "explorer.exe"
