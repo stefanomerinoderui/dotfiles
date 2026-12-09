@@ -9,7 +9,7 @@ Pill {
 
     // Igual que waybar, los ítems pasivos no se muestran
     readonly property var items: SystemTray.items.values.filter(item => item.status !== Status.Passive)
-    readonly property var pinned: items.filter(item => TrayPins.isPinned(item))
+    readonly property var pinned: items.filter(item => TrayPins.isPinned(item)).sort((a, b) => TrayPins.indexOf(a) - TrayPins.indexOf(b))
     readonly property var hidden: items.filter(item => !TrayPins.isPinned(item))
 
     visible: items.length > 0
@@ -105,6 +105,14 @@ Pill {
 
             anchors.verticalCenter: parent.verticalCenter
             item: modelData
+            draggable: true
+            // Arrastrar mueve el ícono tantos lugares como anchos de ícono recorrió
+            onDragFinished: distance => {
+                const slot = width + root.spacing;
+                const index = Math.max(0, Math.min(root.pinned.length - 1, root.pinned.indexOf(modelData) + Math.round(distance / slot)));
+                if (root.pinned[index] !== modelData)
+                    TrayPins.move(modelData, root.pinned[index]);
+            }
         }
     }
 }

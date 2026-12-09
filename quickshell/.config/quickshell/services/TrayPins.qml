@@ -19,6 +19,20 @@ Singleton {
         return adapter.pinned.includes(keyFor(item));
     }
 
+    // Posición en el orden elegido por el usuario; mayor que cualquiera si no está fijado
+    function indexOf(item) {
+        return adapter.pinned.indexOf(keyFor(item));
+    }
+
+    // Deja `item` en el lugar que ocupa `target`
+    function move(item, target) {
+        const key = keyFor(item);
+        const rest = adapter.pinned.filter(other => other !== key);
+        rest.splice(rest.indexOf(keyFor(target)) + (indexOf(item) < indexOf(target) ? 1 : 0), 0, key);
+        adapter.pinned = rest;
+        file.writeAdapter();
+    }
+
     function toggle(item) {
         const key = keyFor(item);
         adapter.pinned = isPinned(item) ? adapter.pinned.filter(other => other !== key) : [...adapter.pinned, key];

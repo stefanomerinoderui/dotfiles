@@ -12,17 +12,47 @@ Rectangle {
 
     required property SystemTrayItem item
     property bool externalMenu: false
+    // Se puede arrastrar horizontalmente para cambiar su lugar en la barra
+    property bool draggable: false
 
     signal menuRequested
+    signal dragFinished(real distance)
 
     width: 18
     height: 18
     radius: Theme.radius
     color: item.status === Status.NeedsAttention ? Theme.red : "transparent"
 
+    z: dragHandler.active ? 1 : 0
+    opacity: dragHandler.active ? 0.7 : 1
+    transform: Translate {
+        x: dragHandler.active ? dragHandler.translation.x : 0
+    }
+
     IconImage {
         anchors.fill: parent
         source: root.item.icon
+    }
+
+    DragHandler {
+        id: dragHandler
+
+        // Al soltar, `translation` ya vuelve a 0: se guarda el último recorrido
+        property real travel: 0
+
+        enabled: root.draggable
+        target: null
+        yAxis.enabled: false
+        onTranslationChanged: {
+            if (active)
+                travel = translation.x;
+        }
+        onActiveChanged: {
+            if (active)
+                travel = 0;
+            else
+                root.dragFinished(travel);
+        }
     }
 
     MouseArea {
