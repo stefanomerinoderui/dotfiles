@@ -14,8 +14,7 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd([[
 -- Convertir la ventana actual en un Grupo (o añadirla a uno existente)
 hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
 
--- Navegar entre las ventanas del mismo grupo (Como en Sway)
--- Si presionas Super + Flecha Derecha, pasas a la siguiente "pestaña"
+-- Navegar entre las ventanas del mismo grupo
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.group.next())
 hl.bind(mainMod .. " + CTRL + H", hl.dsp.group.prev())
 
@@ -94,11 +93,24 @@ hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
 
 -- Foco y Movimiento
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + h", hl.dsp.layout("cyclenext"))
 hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + l", hl.dsp.layout("cycleprev"))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
+-- Solo en layout Monocle
+-- ejecuta un layoutmsg solo en layouts que soportan ciclar ventanas
+local function cycle_if_supported(msg)
+    return function()
+        -- el workspace especial tiene prioridad si está abierto
+        local ws = hl.get_active_special_workspace() or hl.get_active_workspace()
+        if not ws then return end
+
+        if ws.tiled_layout == "monocle" then
+            hl.dispatch(hl.dsp.layout(msg))
+        end
+    end
+end
+hl.bind(mainMod .. " + h", cycle_if_supported("cyclenext"))
+hl.bind(mainMod .. " + l", cycle_if_supported("cycleprev"))
 
 hl.bind(mainMod .. " + SHIFT + h", hl.dsp.window.move({ direction = "l" }))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.move({ direction = "r" }))
