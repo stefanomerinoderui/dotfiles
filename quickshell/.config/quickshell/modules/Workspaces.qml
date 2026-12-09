@@ -35,7 +35,8 @@ Pill {
                 id: mouseArea
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: button.modelData.activate()
+                // activate() usa la sintaxis clásica de dispatch, que la config en Lua rechaza
+                onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${button.modelData.id} })`)
             }
         }
     }

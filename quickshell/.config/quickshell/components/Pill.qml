@@ -14,8 +14,8 @@ Item {
     property string tooltip: ""
     // Dibujo detrás del contenido, recortado a la forma del fondo
     property Component backdrop: null
-    // Con 0 queda como una pestaña apoyada en el borde inferior de la barra
-    property int bottomRadius: Theme.radius
+    // Con 0 queda como una pestaña colgada del borde superior de la barra
+    property int topRadius: Theme.radius
     readonly property alias hovered: mouseArea.containsMouse
     // A diferencia de `hovered`, sigue en true sobre hijos con su propio MouseArea
     readonly property alias containsPointer: pointer.hovered
@@ -28,13 +28,13 @@ Item {
 
     ClippingRectangle {
         anchors.fill: parent
-        anchors.topMargin: 2
-        anchors.bottomMargin: root.bottomRadius > 0 ? 2 : 0
+        anchors.topMargin: root.topRadius > 0 ? 2 : 0
+        anchors.bottomMargin: 2
         visible: root.framed
         color: root.background
         radius: Theme.radius
-        bottomLeftRadius: root.bottomRadius
-        bottomRightRadius: root.bottomRadius
+        topLeftRadius: root.topRadius
+        topRightRadius: root.topRadius
         border.width: 1
         border.color: Theme.borderGlass
 

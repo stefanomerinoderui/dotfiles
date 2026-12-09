@@ -43,11 +43,11 @@ Pill {
     visible: player !== null || panel.visible
     spacing: 8
     padding: 6
-    bottomRadius: 0
+    topRadius: 0
     backdrop: Item {
         Rectangle {
             id: timeline
-            anchors.bottom: parent.bottom
+            anchors.top: parent.top
             width: parent.width
             height: 3
             color: Theme.surface
