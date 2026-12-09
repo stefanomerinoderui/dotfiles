@@ -1,0 +1,15 @@
+[Unit]
+Description=Barra de Quickshell
+Documentation=https://quickshell.org/docs/
+PartOf=wayland-session@hyprland.desktop.target
+After=wayland-session@hyprland.desktop.target
+Requisite=graphical-session.target
+# Reemplaza a waybar: evita tener dos barras superpuestas
+Conflicts=waybar.service
+
+[Service]
+ExecStart=/usr/bin/qs
+Restart=on-failure
+
+[Install]
+WantedBy=wayland-session@hyprland.desktop.target
