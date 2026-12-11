@@ -26,6 +26,7 @@ Pill {
 
     visible: micApps.length > 0 || screenApps.length > 0 || locationInUse
     framed: false
+    fadesIn: true
     spacing: 4
     tooltip: [...micApps.map(app => `Micrófono: ${app}`), ...screenApps.map(app => `Pantalla: ${app}`), ...(locationInUse ? ["Ubicación en uso"] : [])].join("\n")
 

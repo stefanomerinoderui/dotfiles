@@ -20,11 +20,6 @@ Column {
 
     spacing: 2
 
-    QsMenuOpener {
-        id: opener
-        menu: root.stack.length > 0 ? root.stack[root.stack.length - 1] : root.item.menu
-    }
-
     Row {
         // Con el botón de volver, ambos se reparten el ancho del menú por igual
         readonly property real buttonWidth: root.showBack ? (240 - spacing) / 2 : 240
@@ -62,22 +57,46 @@ Column {
         onActivated: root.stack = root.stack.slice(0, -1)
     }
 
+    // Un nivel por menú abierto, aunque solo se ve el último: si se suelta el
+    // menú padre, Quickshell destruye sus entradas y el submenú queda vacío
     Repeater {
-        model: opener.children
+        // ScriptModel conserva los niveles ya abiertos al entrar a un submenú
+        model: ScriptModel {
+            values: [root.item.menu, ...root.stack]
+        }
 
-        MenuRow {
-            required property QsMenuEntry modelData
+        Column {
+            id: level
 
-            separator: modelData.isSeparator
-            enabled: modelData.enabled
-            icon: modelData.icon
-            label: (modelData.checkState === Qt.Checked ? "✓ " : "") + modelData.text + (modelData.hasChildren ? " ›" : "")
-            onActivated: {
-                if (modelData.hasChildren) {
-                    root.stack = root.stack.concat([modelData]);
-                } else {
-                    modelData.triggered();
-                    root.done();
+            required property QsMenuHandle modelData
+            required property int index
+
+            visible: index === root.stack.length
+            spacing: root.spacing
+
+            QsMenuOpener {
+                id: opener
+                menu: level.modelData
+            }
+
+            Repeater {
+                model: opener.children
+
+                MenuRow {
+                    required property QsMenuEntry modelData
+
+                    separator: modelData.isSeparator
+                    enabled: modelData.enabled
+                    icon: modelData.icon
+                    label: (modelData.checkState === Qt.Checked ? "✓ " : "") + modelData.text + (modelData.hasChildren ? " ›" : "")
+                    onActivated: {
+                        if (modelData.hasChildren) {
+                            root.stack = root.stack.concat([modelData]);
+                        } else {
+                            modelData.triggered();
+                            root.done();
+                        }
+                    }
                 }
             }
         }

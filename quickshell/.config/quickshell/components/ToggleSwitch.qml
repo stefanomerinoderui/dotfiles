@@ -15,6 +15,12 @@ Rectangle {
     color: checked ? Theme.peach : Theme.surface
     opacity: enabled ? 1 : 0.5
 
+    Behavior on color {
+        ColorAnimation {
+            duration: Theme.animFast
+        }
+    }
+
     Rectangle {
         x: root.checked ? parent.width - width - 2 : 2
         anchors.verticalCenter: parent.verticalCenter
@@ -22,6 +28,12 @@ Rectangle {
         height: 14
         radius: 7
         color: Theme.text
+
+        Behavior on x {
+            NumberAnimation {
+                duration: Theme.animFast
+            }
+        }
     }
 
     MouseArea {

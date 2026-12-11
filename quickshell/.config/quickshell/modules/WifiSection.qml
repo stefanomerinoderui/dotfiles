@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Networking
 import qs.components
 import qs.services
@@ -78,6 +79,19 @@ Column {
         switchEnabled: Networking.wifiHardwareEnabled
         onBack: root.back()
         onToggled: Networking.wifiEnabled = !Networking.wifiEnabled
+        reloadable: Networking.wifiEnabled
+        reloading: rescan.running
+        onReload: rescan.running = true
+    }
+
+    // nmcli no termina hasta que la búsqueda trae resultados
+    Process {
+        id: rescan
+        command: ["nmcli", "device", "wifi", "list", "--rescan", "yes"]
+        onExited: exitCode => {
+            if (exitCode !== 0)
+                console.warn("Wi-Fi: falló la búsqueda de redes, nmcli salió con", exitCode);
+        }
     }
 
     ListView {
@@ -96,16 +110,21 @@ Column {
             required property WifiNetwork modelData
 
             width: ListView.view.width
-            title: modelData.name
-            subtitle: root.describe(modelData)
-            connected: modelData.connected
-            forgettable: modelData.known
+            // Una red que se pierde de vista queda en null antes de que se quite su fila
+            title: modelData?.name ?? ""
+            subtitle: modelData ? root.describe(modelData) : ""
+            connected: modelData?.connected ?? false
+            forgettable: modelData?.known ?? false
             onActivated: root.select(modelData)
             onForgotten: modelData.forget()
         }
     }
 
     Rectangle {
+        id: passwordField
+
+        property bool revealed: false
+
         width: parent.width
         height: 28
         visible: root.pending !== null
@@ -113,13 +132,13 @@ Column {
         color: Theme.surface
         onVisibleChanged: {
             password.clear();
+            revealed = false;
             if (visible)
                 password.forceActiveFocus();
         }
 
         BarText {
-            anchors.fill: parent
-            anchors.leftMargin: 12
+            anchors.fill: password
             visible: password.text === ""
             text: `Contraseña de ${root.pending?.name ?? ""}`
             color: Theme.subtext
@@ -130,9 +149,9 @@ Column {
             id: password
             anchors.fill: parent
             anchors.leftMargin: 12
-            anchors.rightMargin: 12
+            anchors.rightMargin: revealButton.width + 4
             clip: true
-            echoMode: TextInput.Password
+            echoMode: passwordField.revealed ? TextInput.Normal : TextInput.Password
             color: Theme.text
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSize
@@ -142,6 +161,14 @@ Column {
                 root.pending.connectWithPsk(text);
                 root.pending = null;
             }
+        }
+
+        RoundButton {
+            id: revealButton
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            icon: passwordField.revealed ? "\uf070" : "\uf06e"
+            onClicked: passwordField.revealed = !passwordField.revealed
         }
     }
 

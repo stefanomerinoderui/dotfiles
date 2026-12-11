@@ -36,6 +36,13 @@ Rectangle {
     radius: Theme.popupRadius
     color: player.isPlaying ? Theme.peachSoft : Theme.mantleGlass
 
+    FlowingGlow {
+        anchors.fill: parent
+        radius: root.radius
+        art: root.player.trackArtUrl
+        active: root.player.isPlaying
+    }
+
     Column {
         id: content
         x: 12
@@ -79,12 +86,22 @@ Rectangle {
                     font.bold: false
                 }
 
-                BarText {
+                Row {
                     width: parent.width
-                    text: MediaStreams.identityOf(root.player)
-                    elide: Text.ElideRight
-                    color: Theme.peach
-                    font.pixelSize: 10
+                    spacing: 6
+
+                    Equalizer {
+                        anchors.verticalCenter: parent.verticalCenter
+                        active: root.player.isPlaying
+                    }
+
+                    BarText {
+                        width: parent.width - x
+                        text: MediaStreams.identityOf(root.player)
+                        elide: Text.ElideRight
+                        color: Theme.peach
+                        font.pixelSize: 10
+                    }
                 }
             }
         }

@@ -16,6 +16,8 @@ Item {
     property Component backdrop: null
     // Con 0 queda como una pestaña colgada del borde superior de la barra
     property int topRadius: Theme.radius
+    // Aparece con un fundido cada vez que se vuelve visible
+    property bool fadesIn: false
     readonly property alias hovered: mouseArea.containsMouse
     // A diferencia de `hovered`, sigue en true sobre hijos con su propio MouseArea
     readonly property alias containsPointer: pointer.hovered
@@ -25,6 +27,19 @@ Item {
 
     implicitWidth: row.implicitWidth + 2 * padding
     height: parent ? parent.height : Theme.barHeight
+    onVisibleChanged: {
+        if (visible && fadesIn)
+            fade.restart();
+    }
+
+    NumberAnimation {
+        id: fade
+        target: root
+        property: "opacity"
+        from: 0
+        to: 1
+        duration: Theme.animNormal
+    }
 
     ClippingRectangle {
         anchors.fill: parent

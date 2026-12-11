@@ -15,6 +15,19 @@ Rectangle {
     radius: width / 2
     color: primary ? Theme.peach : area.containsMouse ? Theme.surface : "transparent"
     opacity: !enabled ? 0.35 : primary && area.containsMouse ? 0.85 : 1
+    scale: area.pressed ? 0.9 : 1
+
+    Behavior on color {
+        ColorAnimation {
+            duration: Theme.animFast
+        }
+    }
+
+    Behavior on scale {
+        NumberAnimation {
+            duration: Theme.animFast
+        }
+    }
 
     BarText {
         id: label

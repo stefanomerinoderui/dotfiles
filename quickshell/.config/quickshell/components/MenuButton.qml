@@ -13,6 +13,12 @@ Rectangle {
     radius: Theme.radius
     color: area.containsMouse ? Theme.peachHover : Theme.peachSoft
 
+    Behavior on color {
+        ColorAnimation {
+            duration: Theme.animFast
+        }
+    }
+
     BarText {
         id: label
         anchors.centerIn: parent

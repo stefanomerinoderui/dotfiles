@@ -1,16 +1,19 @@
 import QtQuick
 import qs.services
 
-// Volver, título del submenú e interruptor de encendido
+// Volver, título del submenú, recargar (opcional) e interruptor de encendido
 Item {
     id: root
 
     property alias title: label.text
     property alias checked: toggle.checked
     property alias switchEnabled: toggle.enabled
+    property bool reloadable: false
+    property bool reloading: false
 
     signal back
     signal toggled
+    signal reload
 
     height: 32
 
@@ -41,6 +44,22 @@ Item {
         anchors.leftMargin: 12
         height: parent.height
         color: Theme.peach
+    }
+
+    RoundButton {
+        anchors.right: toggle.left
+        anchors.rightMargin: 8
+        anchors.verticalCenter: parent.verticalCenter
+        visible: root.reloadable
+        onClicked: {
+            if (!root.reloading)
+                root.reload();
+        }
+
+        ReloadIcon {
+            anchors.centerIn: parent
+            spinning: root.reloading
+        }
     }
 
     ToggleSwitch {

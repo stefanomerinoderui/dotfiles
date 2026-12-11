@@ -14,6 +14,8 @@ Rectangle {
     property bool externalMenu: false
     // Se puede arrastrar horizontalmente para cambiar su lugar en la barra
     property bool draggable: false
+    // Baja el tooltip esta cantidad de píxeles
+    property int tooltipOffset: 0
 
     signal menuRequested
     signal dragFinished(real distance)
@@ -73,6 +75,7 @@ Rectangle {
 
     Popup {
         target: root
+        anchor.margins.bottom: -root.tooltipOffset
         visible: mouseArea.containsMouse && !menu.visible && tooltipText.text !== ""
 
         BarText {

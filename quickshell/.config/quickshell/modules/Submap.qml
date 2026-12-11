@@ -8,6 +8,7 @@ Pill {
     property string submap: ""
 
     visible: submap !== ""
+    fadesIn: true
 
     Connections {
         target: Hyprland

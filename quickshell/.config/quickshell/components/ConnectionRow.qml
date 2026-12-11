@@ -20,6 +20,12 @@ Rectangle {
     border.width: 1
     border.color: connected ? Theme.peach : "transparent"
 
+    Behavior on color {
+        ColorAnimation {
+            duration: Theme.animFast
+        }
+    }
+
     MouseArea {
         id: rowArea
         anchors.fill: parent
@@ -59,6 +65,18 @@ Rectangle {
         height: 32
         radius: height / 2
         color: root.confirming ? Theme.red : forgetArea.containsMouse ? Theme.peachHover : "transparent"
+
+        Behavior on width {
+            NumberAnimation {
+                duration: Theme.animNormal
+            }
+        }
+
+        Behavior on color {
+            ColorAnimation {
+                duration: Theme.animFast
+            }
+        }
 
         BarText {
             anchors.centerIn: parent

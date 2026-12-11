@@ -18,6 +18,19 @@ Rectangle {
     height: 56
     radius: height / 2
     color: checked ? Theme.peach : Theme.surface
+    scale: tileArea.pressed || arrowArea.pressed ? 0.96 : 1
+
+    Behavior on color {
+        ColorAnimation {
+            duration: Theme.animFast
+        }
+    }
+
+    Behavior on scale {
+        NumberAnimation {
+            duration: Theme.animFast
+        }
+    }
 
     BarText {
         id: iconText
@@ -55,6 +68,7 @@ Rectangle {
     }
 
     MouseArea {
+        id: tileArea
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: mouse => mouse.button === Qt.RightButton ? root.opened() : root.toggled()

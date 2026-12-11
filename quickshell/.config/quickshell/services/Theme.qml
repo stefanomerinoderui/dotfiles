@@ -26,4 +26,7 @@ Singleton {
     readonly property int spacing: 2
     readonly property int radius: 8
     readonly property int popupRadius: 16
+    // Duración en ms: cambios de color y presión; aparecer, moverse y redimensionar
+    readonly property int animFast: 120
+    readonly property int animNormal: 200
 }

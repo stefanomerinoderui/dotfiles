@@ -9,10 +9,17 @@ Rectangle {
     id: root
 
     required property PwNode node
+    readonly property bool sounding: MediaStreams.isSounding(node)
 
     height: content.height + 24
     radius: Theme.popupRadius
-    color: MediaStreams.isSounding(node) ? Theme.peachSoft : Theme.mantleGlass
+    color: sounding ? Theme.peachSoft : Theme.mantleGlass
+
+    FlowingGlow {
+        anchors.fill: parent
+        radius: root.radius
+        active: root.sounding
+    }
 
     Column {
         id: content
@@ -28,12 +35,22 @@ Rectangle {
             font.pixelSize: 13
         }
 
-        BarText {
+        Row {
             width: parent.width
-            text: root.node.properties["application.name"] ?? root.node.name
-            elide: Text.ElideRight
-            color: Theme.peach
-            font.pixelSize: 10
+            spacing: 6
+
+            Equalizer {
+                anchors.verticalCenter: parent.verticalCenter
+                active: root.sounding
+            }
+
+            BarText {
+                width: parent.width - x
+                text: root.node.properties["application.name"] ?? root.node.name
+                elide: Text.ElideRight
+                color: Theme.peach
+                font.pixelSize: 10
+            }
         }
 
         VolumeControl {
