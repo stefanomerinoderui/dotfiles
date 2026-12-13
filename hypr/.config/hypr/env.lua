@@ -67,6 +67,7 @@ run_if_pc("GAMER", function()
     hl.env("PROTON_ENABLE_WAYLAND","1")
     hl.env("PROTON_VERB","run")
     hl.env("PROTON_ENABLE_HIDRAW","1")
+    hl.env("PROTON_NO_STEAMINPUT","0")
     
     --hl.env("PROTON_PREFER_SDL","0")
     --hl.env("SDL_GAMECONTROLLER_IGNORE_DEVICES","054c:05c4,054c:09cc") --DS4 v1 and v2
