@@ -141,9 +141,10 @@ logout = "hyprshutdown"
 --browser = "uwsm app -- brave-origin.desktop"
 browser = "uwsm app -- flatpak run io.gitlab.librewolf-community"
 --youtube_music_desktop = "WebApp-YoutubeMusicChromium5294.desktop"
-youtube_music_desktop = "WebApp-YoutubeMusicFirefox9829.desktop"
+--youtube_music_desktop = "WebApp-YoutubeMusicFirefox9829.desktop"
+youtube_music_desktop = "ytm-rs.desktop"
 --whatsapp_desktop = "WebApp-WhatsappWeb1304.desktop"
-whatsapp_desktop = "WebApp-WhatsappWebFirefox7350.desktop"
+whatsapp_desktop = "zapfast.desktop"
 
 
 
