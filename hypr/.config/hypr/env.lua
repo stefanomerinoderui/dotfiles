@@ -53,6 +53,10 @@ run_if_pc("GAMER", function()
 
     -- VK3D
     hl.env("VKD3D_CONFIG","no_upload_hlist,no_gs_copy")
+
+    -- DXVK
+    hl.env("DXVK_ENABLE_NVAPI","1")
+    hl.env("VK_NV_low_latency2","1")
     hl.env("VKD3D_FEATURE_LEVEL","1")
     hl.env("VKD3D_SHADER_CACHE","1")
 
