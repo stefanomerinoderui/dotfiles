@@ -48,7 +48,7 @@ end
 -- Monitor principal para que sunshine pueda tener un stream constante
 hl.monitor({
     output = "virtual-fallback-display",
-    mode = "1920x1080@160",
+    mode = "1920x1080@144",
     position = "0x0",
     --position = auto
     scale = "1",
@@ -56,7 +56,7 @@ hl.monitor({
     --bitdepth = 8
     --bitdepth = 10
     --cm = hdr
-    --disabled = true
+    disabled = true
 })
 
 hl.monitor({
@@ -75,7 +75,8 @@ hl.monitor({
 -- gamer
 hl.monitor({
     output = "desc:Acer Technologies Acer KG241 P 0x92638149",
-    mirror = "virtual-fallback-display",
+    icc = os.getenv("HOME")..".config/icc/Acer_KG241_P.icm",
+    --mirror = "virtual-fallback-display",
     --mirror = "Virtual-1",
     mode = "1920x1080@144",
     scale = "1",
