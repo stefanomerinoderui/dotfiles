@@ -60,6 +60,9 @@ run_if_pc("GAMER", function()
     hl.env("WINE_WAYLAND_STEAM_OVERLAY_LAYER","1")
     hl.env("DISABLE_VK_LAYER_VALVE_steam_overlay_1","1")
 
+    -- presure vessel (steam)
+    hl.env("PRESSURE_VESSEL_FILESYSTEMS_RW", os.getenv("XDG_RUNTIME_DIR").."/app/com.discordapp.Discord") -- permitir a proton mostrar la presencia en juegos en socket de discord
+
     -- Proton
     hl.env("PROTON_ENABLE_WAYLAND","1")
     hl.env("PROTON_VERB","run")
