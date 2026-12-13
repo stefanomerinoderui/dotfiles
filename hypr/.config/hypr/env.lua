@@ -4,6 +4,7 @@ hl.env("XCURSOR_THEME", "Breeze-Dark")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_THEME", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("QT_PLUGIN_PATH", os.getenv("HOME").."/.local/lib/qt6/plugins") -- test
 -- Hace que OBS-VKCAPTURE capture tambien mangohud
 --hl.env("VK_INSTANCE_LAYERS", "VK_LAYER_MANGOHUD_overlay_x86_64:VK_LAYER_MANGOHUD_overlay_x86:VK_LAYER_OBS_vkcapture_64:VK_LAYER_OBS_vkcapture_32")
 
