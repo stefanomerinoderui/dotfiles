@@ -165,8 +165,6 @@ hl.on("hyprland.start", function()
     uwsm_execute("xembedsniproxy")
     --uwsm_execute("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 
-    -- inhibir el boton de inicio
-    uwsm_execute("systemd-inhibit --what=handle-power-key:handle-reboot-key:handle-lid-switch --who=\"Hyprland Session\" --why=\"Custom shutdown/lid handling\" --mode=block sleep infinity")
     
     --uwsm_execute("/home/stefano/proyectos/ProyectoAutoCambiadorPerfiles/clanker")
 
@@ -189,6 +187,13 @@ end)
 run_if_pc("GAMER", function()
     hl.on("hyprland.start", function()
         uwsm_execute("obs --minimize-to-tray --startreplaybuffer --scene Replay")
+    end)
+end)
+
+run_if_pc("laptop-stefano", function()
+    hl.on("hyprland.start", function()
+        -- inhibir el boton de inicio
+	uwsm_execute("systemd-inhibit --what=handle-power-key:handle-reboot-key:handle-lid-switch --who=\"Hyprland Session\" --why=\"Custom shutdown/lid handling\" --mode=block sleep infinity")
     end)
 end)
 
