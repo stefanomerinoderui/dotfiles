@@ -9,7 +9,7 @@ local pcs =
   },
 }
 
--- Funcion para extraer salida de un comando
+-- Funcion para extraer salida de un comando: PELIGROSO, CONGELA EL ESCRITORIO MIENTRAS SE EJECUTA
 local function get_cmd_output(cmd)
     local handle = io.popen(cmd)
     if not handle then return "" end
@@ -82,7 +82,7 @@ hl.monitor({
     scale = "1",
     bitdepth = 8,
     --cm = hdr,
-    vrr = 2,
+    vrr = 1,
 })
 
 -- laptop-stefano
@@ -321,15 +321,15 @@ hl.config({
 	resize_on_border = true,
     },
     render = {
-        direct_scanout = true, -- A veces true causa artefactos en deskto
+        direct_scanout = 0, -- A veces true causa artefactos en desktop, en fortnite cuando es "1" en pantalla completa o completa en ventana cuando "agarra" el mouse la pantalla se pone en negro hasta que suelta el mouse
     },
     debug = {
-        damage_tracking = 1, -- 2 es el valor por defecto, en 2 limpia dinamicamente la region del los pixeles dejados por los programas, cambiar a 1 para que actualize todos los pixeles si no se limpia bien, en 2 hace que hyprglass no se actualize bien
+        damage_tracking = 2, -- 2 es el valor por defecto, en 2 limpia dinamicamente la region del los pixeles dejados por los programas, cambiar a 1 para que actualize todos los pixeles si no se limpia bien, en 2 hace que hyprglass no se actualize bien
 	disable_logs = true,
     },
     -- Opciones experimentales para Nvidia
     cursor = {
-        no_hardware_cursors = true,
+        no_hardware_cursors = false,
     },
     decoration = {
         rounding = 3,
