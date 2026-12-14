@@ -75,7 +75,7 @@ hl.monitor({
 -- gamer
 hl.monitor({
     output = "desc:Acer Technologies Acer KG241 P 0x92638149",
-    icc = os.getenv("HOME")..".config/icc/Acer_KG241_P.icm",
+    icc = os.getenv("HOME").."/.local/share/icc/Acer_KG241_P.icm",
     --mirror = "virtual-fallback-display",
     --mirror = "Virtual-1",
     mode = "1920x1080@144",
