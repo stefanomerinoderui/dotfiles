@@ -354,3 +354,6 @@ hl.config({
         preserve_split = true,
     },
 })
+
+hl.config({ misc = { background_color = "rgb(000000)" } })
+hl.animation({ leaf = "monitorAdded", enabled = true, speed = 7, bezier = "default" })
