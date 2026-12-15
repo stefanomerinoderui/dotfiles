@@ -144,7 +144,7 @@ browser = "uwsm app -- flatpak run io.gitlab.librewolf-community"
 --youtube_music_desktop = "WebApp-YoutubeMusicFirefox9829.desktop"
 youtube_music_desktop = "ytm-rs.desktop"
 --whatsapp_desktop = "WebApp-WhatsappWeb1304.desktop"
-whatsapp_desktop = "zapfast.desktop"
+whatsapp_desktop = "rocks.zapfast.ZapFast com"
 
 
 
