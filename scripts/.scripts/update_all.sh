@@ -102,7 +102,7 @@ done &
 SUDO_KEEP_ALIVE_PID=$!
 
 # Asegurar que el bucle muera SÍ O SÍ cuando el script termine (con éxito o por error)
-trap "kill $SUDO_KEEP_ALIVE_PID 2>/dev/null" EXIT
+trap 'kill "$SUDO_KEEP_ALIVE_PID" 2>/dev/null' EXIT
 
 # --- FUNCIÓN DE AUTOREPARACIÓN ---
 function fix_paru() {
@@ -133,34 +133,68 @@ function fix_paru() {
 # --- SNAPSHOTS DE RESTAURACION ---
 SNAPPER_CONFIG="root"
 SNAPSHOT_DESC="update_all"
-MAX_SNAPSHOTS=2
+# Antigüedad máxima en horas (60 = 2.5 días). Se puede sobrescribir por entorno.
+MAX_SNAPSHOT_AGE_HOURS="${MAX_SNAPSHOT_AGE_HOURS:-60}"
 
-# Devuelve los numeros de snapshot de este script, del mas viejo al mas nuevo.
+if ! [[ "$MAX_SNAPSHOT_AGE_HOURS" =~ ^[1-9][0-9]*$ ]]; then
+    echo -e "${RED}❌ MAX_SNAPSHOT_AGE_HOURS debe ser un número entero de horas.${RESET}" >&2
+    exit 1
+fi
+
+# Existe solo mientras una ejecución no haya terminado con éxito; guarda el número
+# de su snapshot. Persiste tras reinicios.
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/update_all/pending_snapshot"
+PENDING_SNAPSHOT=""
+
+# Devuelve "numero|fecha" (UTC, ISO) de cada snapshot de este script.
 function list_own_snapshots() {
-    sudo snapper -c "$SNAPPER_CONFIG" list --columns number,description 2>/dev/null |
-        awk -F'|' -v desc="$SNAPSHOT_DESC" '
+    sudo snapper --utc --iso -c "$SNAPPER_CONFIG" list --columns number,date,description 2>/dev/null |
+        awk -F'[|│]' -v desc="$SNAPSHOT_DESC" '
             NR > 2 {
-                num = $1; dsc = $2
+                num = $1; date = $2; dsc = $3
                 gsub(/^[ \t]+|[ \t]+$/, "", num)
+                gsub(/^[ \t]+|[ \t]+$/, "", date)
                 gsub(/^[ \t]+|[ \t]+$/, "", dsc)
-                if (dsc == desc && num ~ /^[0-9]+$/) print num
+                if (dsc == desc && num ~ /^[0-9]+$/) print num "|" date
             }'
 }
 
-# Borra los snapshots mas viejos para que, tras crear el nuevo, queden MAX_SNAPSHOTS.
+# Borra los snapshots de este script con más de MAX_SNAPSHOT_AGE_HOURS horas.
 function prune_snapshots() {
-    local snaps sobrantes
-    mapfile -t snaps < <(list_own_snapshots)
+    local cutoff num date created
+    local a_borrar=()
+    cutoff=$(( $(date +%s) - MAX_SNAPSHOT_AGE_HOURS * 3600 ))
 
-    sobrantes=$(( ${#snaps[@]} - (MAX_SNAPSHOTS - 1) ))
-    if [ "$sobrantes" -le 0 ]; then
+    while IFS='|' read -r num date; do
+        # El snapshot de una ejecución incompleta nunca se borra.
+        if [ "$num" = "$PENDING_SNAPSHOT" ]; then
+            continue
+        fi
+        # Ante una fecha ilegible se conserva el snapshot.
+        if [ -z "$date" ] || ! created=$(date -u -d "$date" +%s 2>/dev/null); then
+            echo -e "${YELLOW}⚠️ Fecha ilegible en el snapshot #${num}; se conserva.${RESET}"
+        elif [ "$created" -lt "$cutoff" ]; then
+            a_borrar+=("$num")
+        fi
+    done < <(list_own_snapshots)
+
+    if [ "${#a_borrar[@]}" -eq 0 ]; then
         return 0
     fi
 
-    local a_borrar=("${snaps[@]:0:$sobrantes}")
-    echo "🧹 Borrando snapshots antiguos de '$SNAPSHOT_DESC': ${a_borrar[*]}"
+    echo "🧹 Borrando snapshots de '$SNAPSHOT_DESC' con más de ${MAX_SNAPSHOT_AGE_HOURS}h: ${a_borrar[*]}"
     sudo snapper -c "$SNAPPER_CONFIG" delete "${a_borrar[@]}" ||
         echo -e "${YELLOW}⚠️ No se pudieron borrar snapshots antiguos.${RESET}"
+}
+
+# Deja en PENDING_SNAPSHOT el snapshot de una ejecución incompleta, si aún existe.
+function load_pending_snapshot() {
+    local num
+    [ -r "$STATE_FILE" ] || return 0
+    num=$(< "$STATE_FILE")
+    if list_own_snapshots | grep -q "^${num}|"; then
+        PENDING_SNAPSHOT="$num"
+    fi
 }
 
 # Crea el snapshot previo a la actualizacion. Si falla, aborta el script.
@@ -171,7 +205,32 @@ function create_snapshot() {
         echo -e "${RED}❌ Error creando el snapshot: ${num}${RESET}" >&2
         exit 1
     fi
+    mkdir -p "${STATE_FILE%/*}"
+    echo "$num" > "$STATE_FILE"
     echo -e "${GREEN}📸 Snapshot #${num} creado ('${SNAPSHOT_DESC}').${RESET}"
+}
+
+# --- AVISO DE REINICIO ---
+# Informa si lo que está cargado en memoria ya no coincide con lo instalado.
+function check_reboot() {
+    local loaded installed
+    if [ -r /sys/module/nvidia/version ]; then
+        loaded=$(< /sys/module/nvidia/version)
+        if ! installed=$(pacman -Q nvidia-utils 2>/dev/null); then
+            echo -e "${YELLOW}⚠️ No se pudo consultar la versión de nvidia-utils.${RESET}"
+        else
+            installed=${installed#* }
+            installed=${installed%-*}
+            if [ "$loaded" != "$installed" ]; then
+                echo -e "${RED}🔁 Reinicio requerido: NVIDIA ${loaded} -> ${installed}${RESET}"
+            fi
+        fi
+    fi
+
+    # Los módulos conservados por kernel-modules-hook no pertenecen a ningún paquete.
+    if ! pacman -Qqo "/usr/lib/modules/$(uname -r)/vmlinuz" &> /dev/null; then
+        echo -e "${RED}🔁 Reinicio requerido: el kernel en ejecución fue reemplazado.${RESET}"
+    fi
 }
 
 if ! command -v snapper &> /dev/null; then
@@ -184,21 +243,27 @@ echo "${BOLD}${BLUE}=== Mantenimiento Automatizado de Arch ===${RESET}"
 # Punto de restauracion (snapper). Solo gestiona snapshots propios de este script,
 # identificados por su descripcion; los de snap-pac quedan intactos.
 echo -e "\n${BOLD}${YELLOW}[0/4] Creando punto de restauración...${RESET}"
+load_pending_snapshot
+if [ -n "$PENDING_SNAPSHOT" ]; then
+    echo -e "${YELLOW}⚠️ La ejecución anterior no terminó; se conserva el snapshot #${PENDING_SNAPSHOT} y no se crea otro.${RESET}"
+else
+    create_snapshot
+fi
 prune_snapshots
-create_snapshot
 
 # 1. Keyring y Dependencias Base (Vital)
 echo -e "\n${BOLD}${YELLOW}[1/4] Actualizando Llaves y Base-Devel...${RESET}"
-sudo pacman -Sy --noconfirm archlinux-keyring
-sudo pacman -Sy --noconfirm cachyos-keyring || true
-sudo pacman -S --needed --noconfirm git base-devel
+# -Sy solo para los keyrings; el -Su inmediato evita dejar una actualización parcial.
+sudo pacman -Sy --needed --noconfirm archlinux-keyring cachyos-keyring
+sudo pacman -Su --needed --noconfirm git base-devel ||
+    echo -e "${YELLOW}⚠️ Falló la actualización previa; se reintenta en el paso [2/4].${RESET}"
 
 # 2. Sistema (repositorios oficiales) con pacman
 echo -e "\n${BOLD}${YELLOW}[2/4] Actualizando el Sistema (repos oficiales)...${RESET}"
 if [ -t 0 ]; then
     # Interactivo: sin --noconfirm, para poder resolver a mano los conflictos
     # entre paquetes (--noconfirm responde el default (N) y aborta el script).
-    sudo pacman -Syu
+    sudo pacman -Syu --noconfirm || sudo pacman -Syu
 else
     # Un conflicto de paquetes requiere decidir qué se desinstala: no se resuelve
     # automáticamente. Se aborta con un mensaje accionable en vez de morir por 'set -e'.
@@ -234,15 +299,27 @@ else
     echo -e "${YELLOW}⚠️ Consola no interactiva detectada. Omitiendo actualizaciones del AUR.${RESET}"
 fi
 
+pnpm -g update
+pnpm store prune
+pnpm cache delete
+
+
 # Reiniciar servicios obsoletos (needrestart) mientras la caché de sudo sigue activa
 sudo needrestart
+
+sudo paccache -r || true
 
 # Recompilar plugins de Hyprland (hyprpm) al final del todo.
 # Como hyprpm puede invalidar la caché de sudo, lo ejecutamos al final para no afectar otros comandos.
 echo -e "\n${BOLD}${YELLOW}Recompilando plugins de Hyprland...${RESET}"
+# TODO: checkear antes de actualizar hyprland si todos los plugins ya soportan la nueva version
 hyprpm update || true
 
+# Llegar hasta aquí implica éxito (set -e): la próxima ejecución crea un snapshot nuevo.
+rm -f "$STATE_FILE"
+
 echo -e "\n${BOLD}${GREEN}✅ Sistema actualizado y limpio.${RESET}"
+check_reboot
 notify-send --expire-time=7000 "Update Completo" "Arch Linux actualizado y verificado." 2>/dev/null || true
 
 
